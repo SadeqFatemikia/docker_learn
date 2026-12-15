@@ -1,19 +1,23 @@
-
-name: My First GitHub Action
+name: Run Python File
 
 on:
   push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+    branches: [ main ]
+
+  workflow_dispatch:
 
 jobs:
-  test:
+  run-python:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Welcome
-        run: echo "Hello Sadeq! GitHub Actions is working."
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Python Script
+        run: python main.py
